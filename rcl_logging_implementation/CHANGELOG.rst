@@ -2,8 +2,8 @@
 Changelog for package rcl_logging_implementation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-Forthcoming
------------
+3.5.3 (2026-12-23)
+------------------
 * Keep the logging implementation library loaded at process exit (`#154 <https://github.com/ros2/rcl_logging/issues/154>`_)
   The logging implementation library was unloaded by an atexit() handler,
   and g_logging_lib was a static std::shared_ptr whose destructor would
