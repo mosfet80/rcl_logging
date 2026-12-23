@@ -2,6 +2,25 @@
 Changelog for package rcl_logging_implementation
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
+Forthcoming
+-----------
+* Keep the logging implementation library loaded at process exit (`#154 <https://github.com/ros2/rcl_logging/issues/154>`_)
+  The logging implementation library was unloaded by an atexit() handler,
+  and g_logging_lib was a static std::shared_ptr whose destructor would
+  unload it too. When an application has dlclose()d its library that uses
+  ROS 2 but the dynamic loader could not unload it yet, that unload can
+  also unmap rcl_logging_implementation while the handler is still
+  running, and the process crashes.
+  Keep the handle in an object that is never destroyed and do not
+  register the atexit() handler. unload_logging_library() still unloads
+  the library on request. Remove force_unload_logging_library(), which
+  only existed to reset the atexit() registration for tests.
+  Add a test with a fake logging implementation that fails if an exit
+  handler unloads it.
+  See https://github.com/ros2/rmw_implementation/issues/301
+  Co-authored-by: Claude Opus 5.5 <noreply@anthropic.com>
+* Contributors: Tomoya Fujita
+
 3.5.2 (2026-12-04)
 ------------------
 * Use std::filesystem::path overloads from rcpputils (`#153 <https://github.com/ros2/rcl_logging//issues/153>`_)
